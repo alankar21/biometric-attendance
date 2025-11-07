@@ -74,3 +74,19 @@ def reset_attendance():
     SIMULATED_DB.clear()
     return {"message": "All attendance records have been reset!"}
  
+from fastapi.responses import FileResponse
+import os
+
+# Path to your frontend folder
+FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "../frontend")
+
+@app.get("/")
+def read_root():
+    index_path = os.path.join(FRONTEND_DIR, "index.html")
+    if os.path.exists(index_path):
+        return FileResponse(index_path)
+    return {"message": "Frontend not found"}
+
+# Serve static frontend files (JS, CSS, images)
+from fastapi.staticfiles import StaticFiles
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
